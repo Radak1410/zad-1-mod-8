@@ -84,7 +84,7 @@ def get_openai_client():
     return OpenAI(api_key=env["OPENAI_API_KEY"])
 
 def transcribe_audio(audio_bytes):
-    openai_client = get_openai_client()
+    openai_client = get_openai_client(st.session_state["openai_api_key"])
     audio_file = io.BytesIO(audio_bytes)
     audio_file.name = "audio.mp3"
     transcript = openai_client.audio.transcriptions.create(
