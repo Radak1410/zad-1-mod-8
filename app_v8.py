@@ -79,9 +79,13 @@ def render_costs(box):
         st.caption("Wartości są szacunkowe. Rzeczywiste rozliczenie jest w panelu OpenAI.")
 
         
+#@st.cache_resource
+#def get_openai_client():
+    #return OpenAI(api_key=env["OPENAI_API_KEY"])
+
 @st.cache_resource
-def get_openai_client():
-    return OpenAI(api_key=env["OPENAI_API_KEY"])
+def get_openai_client(api_key: str):
+    return OpenAI(api_key=api_key)
 
 def transcribe_audio(audio_bytes):
     openai_client = get_openai_client(st.session_state["openai_api_key"])
