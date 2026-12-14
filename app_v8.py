@@ -110,7 +110,7 @@ def transcribe_audio(audio_bytes):
 
 def chat(system_prompt: str, text: str, category: str) -> str:
     """Wywołanie wybranego modelu z zapisem kosztu."""
-    openai_client = get_openai_client()
+    openai_client = get_openai_client(st.session_state["openai_api_key"])
     model = st.session_state["llm_model"]
     response = openai_client.chat.completions.create(
         model=model,
@@ -179,7 +179,7 @@ def build_srt(text: str, segments: list) -> tuple[str, bool]:
 
 
 def family_filter(text: str, mode: str, translate_to_polish: bool = False) -> str:
-    openai_client = get_openai_client()
+    openai_client = get_openai_client(st.session_state["openai_api_key"])
 
     # Krok 1: dosłowne tłumaczenie (jeśli wybrano wersję polską)
     if translate_to_polish:
